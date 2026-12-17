@@ -1,6 +1,6 @@
 # TRON2 + Wuji Hand 2 URDF
 
-TRON2 DACH 双臂与 Wuji Hand 2 Beta2 双手的整机模型，含左右手腕转接件。模型以 `base_Link` 为根，包含 89 个连杆和 56 个转动关节。
+TRON2A DACH 双臂与 Wuji Hand 2.2 Bare 双手的整机模型，含左右手腕转接件。模型以 `base_Link` 为根，包含 93 个连杆和 56 个转动关节。
 
 ## 使用
 
@@ -16,8 +16,8 @@ python -c 'import mujoco; model = mujoco.MjModel.from_xml_path("tron2_wuji_hand2
 
 ## 来源与许可
 
-模型取自 `bag-20261027-5x-validated-20261028` 的 `robot-assets-20261027-5x.tar.gz`，对应源提交 `2d8746c04ebfb5b66954e8425cbdc19af0b8b034`。独立化修改仅涉及 URDF 的网格查找路径。 [源 Release](https://github.com/zengxiong111/tron2-wuji-bag-replay/releases/tag/bag-20261027-5x-validated-20261028)
+以下版本为 2026-12-17 核对时两家厂商最新公开发布的对应型号 URDF。Wuji Hand 2.3 的模型仍待公开发布。 [Wuji 官方发布状态](https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/load-model)
 
-- TRON2 上游提交 `f547f5bc949f2a4c98e076e61cf6d3ca73d179a0`，采用 Apache 2.0。 [LICENSE](licenses/tron2-robot-description.LICENSE) · [NOTICE](licenses/tron2-robot-description.NOTICE)
-- Wuji 上游提交 `c2cd7f8d1ef8b6dc8cb907c17daa5a88b4442d95`，采用 MIT。 [LICENSE](licenses/wuji-description.LICENSE)
-- 转接件沿用源 Release 提供的 STL。其授权以原权利人的条款为准。
+- TRON2A DACH 使用 v1.4.0 的 `tron2a/DACH_TRON2A/urdf/robot.urdf`，提交 `a99cc68640173393c071702f221cda12d7227d94`。 [官方 URDF](https://github.com/limxdynamics/tron2-robot-description/blob/a99cc68640173393c071702f221cda12d7227d94/tron2a/DACH_TRON2A/urdf/robot.urdf) · [Apache 2.0](licenses/tron2-robot-description.LICENSE) · [NOTICE](licenses/tron2-robot-description.NOTICE)
+- Wuji Hand 2.2 Bare 使用 v2026.12.7 的 `hand2/hand2_2/body/urdf/{left,right}.urdf`，提交 `9d718e1f9cec3f2916094d2a53d4abc2240505d9`。 [官方 URDF](https://github.com/wuji-technology/wuji-description/tree/9d718e1f9cec3f2916094d2a53d4abc2240505d9/hand2/hand2_2/body/urdf) · [MIT](licenses/wuji-description.LICENSE)
+- 装配时移除 TRON2A 原厂左右夹爪，以回放模型中的转接件和固定关节安装 Wuji 双手，并将网格路径改为相对路径。其余连杆和关节数据来自上述官方 URDF。转接件沿用源 Release 的 STL，授权以原权利人的条款为准。 [转接件来源](https://github.com/zengxiong111/tron2-wuji-bag-replay/releases/tag/bag-20261027-5x-validated-20261028)
