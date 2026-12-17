@@ -1,0 +1,2151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Standalone export: mesh paths and MuJoCo mesh lookup were made relative to this URDF. -->
+<robot name="tron2_dach_wuji_hand2_beta2">
+  <mujoco>
+    <compiler meshdir="." strippath="false" />
+  </mujoco>
+  <link name="base_Link">
+    <inertial>
+      <origin xyz="0.00385 -0.00011 0.11254" rpy="0.0 0.0 0.0" />
+      <mass value="12.57" />
+      <inertia ixx="0.11473868" ixy="-1.726e-05" ixz="0.00717502" iyy="0.13581253" iyz="8.123e-05" izz="0.10540873" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/base_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/base_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="base_imu">
+    <inertial>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-06" ixy="0.0" ixz="0.0" iyy="1e-06" iyz="0.0" izz="1e-06" />
+    </inertial>
+  </link>
+  <joint name="base_imu_Joint" type="fixed">
+    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+    <parent link="base_Link" />
+    <child link="base_imu" />
+  </joint>
+  <link name="base_2_Link">
+    <inertial>
+      <origin xyz="0.0 0.0 -0.45862" rpy="0.0 0.0 0.0" />
+      <mass value="10" />
+      <inertia ixx="0.80635" ixy="0" ixz="0" iyy="0.811937" iyz="0" izz="0.017624" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/base_2_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 -0.45862" />
+      <geometry>
+        <box size="0.118 0.085 0.98" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_2_Joint" type="fixed">
+    <origin xyz="0.00056 -9e-05 -0.07285" rpy="0.0 0.0 0.0" />
+    <parent link="base_Link" />
+    <child link="base_2_Link" />
+  </joint>
+  <link name="base_3_Link">
+    <inertial>
+      <origin xyz="0.0 0.0 -0.05442" rpy="0.0 0.0 0.0" />
+      <mass value="20" />
+      <inertia ixx="0.9485" ixy="0" ixz="0" iyy="0.9485" iyz="0" izz="1.6803" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/base_3_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/base_3_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_3_Joint" type="fixed">
+    <origin xyz="0.0 0.0 -0.9295" rpy="0.0 0.0 0.0" />
+    <parent link="base_2_Link" />
+    <child link="base_3_Link" />
+  </joint>
+  <link name="head_base_Link">
+    <inertial>
+      <origin xyz="-0.0094 0.0 0.0033" rpy="0.0 0.0 0.0" />
+      <mass value="0.13" />
+      <inertia ixx="0.00015008" ixy="1e-08" ixz="1.61e-06" iyy="9.86e-05" iyz="0.0" izz="0.00024625" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/head_base_Link.STL" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="head_base_Joint" type="fixed">
+    <origin xyz="0.04656 9e-05 0.26115" rpy="0.0 0.0 0.0" />
+    <parent link="base_Link" />
+    <child link="head_base_Link" />
+  </joint>
+  <link name="head_yaw_Link">
+    <inertial>
+      <origin xyz="0.02452 0.00153 0.06142" rpy="0.0 0.0 0.0" />
+      <mass value="0.84" />
+      <inertia ixx="0.00150459" ixy="-3.09e-05" ixz="-0.00071408" iyy="0.00204199" iyz="-4.724e-05" izz="0.00101816" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/head_yaw_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/head_yaw_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_yaw_Joint" type="revolute">
+    <origin xyz="0.0 0.0 0.008" rpy="0.0 0.0 0.0" />
+    <parent link="head_base_Link" />
+    <child link="head_yaw_Link" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="20.0" velocity="17.8" />
+  </joint>
+  <link name="head_pitch_Link">
+    <inertial>
+      <origin xyz="0.00697 -0.03028 0.03063" rpy="0.0 0.0 0.0" />
+      <mass value="0.61" />
+      <inertia ixx="0.00145537" ixy="1.122e-05" ixz="1.582e-05" iyy="0.00171054" iyz="3.71e-06" izz="0.00235442" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/head_pitch_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/head_pitch_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_pitch_Joint" type="revolute">
+    <origin xyz="0.051 0.03 0.097" rpy="0.0 0.0 0.0" />
+    <parent link="head_yaw_Link" />
+    <child link="head_pitch_Link" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-0.7853981633974483" upper="1.0471975511965976" effort="20.0" velocity="17.8" />
+  </joint>
+  <link name="proximal_pitch_L_Link">
+    <inertial>
+      <origin xyz="-0.00547 0.07014 -0.00611" rpy="0.0 0.0 0.0" />
+      <mass value="2.21" />
+      <inertia ixx="0.00438539" ixy="-1.065e-05" ixz="1.817e-05" iyy="0.00308183" iyz="5.213e-05" izz="0.00349504" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_pitch_L_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_pitch_L_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_pitch_L_Joint" type="revolute">
+    <origin xyz="-0.00044 0.09178 0.05474" rpy="0.0 0.0 0.0" />
+    <parent link="base_Link" />
+    <child link="proximal_pitch_L_Link" />
+    <axis xyz="0.0 0.9961947268929313 -0.0871554135479712" />
+    <limit lower="-3.141592653589793" upper="2.600540585471551" effort="150.0" velocity="18.3" />
+  </joint>
+  <link name="proximal_roll_L_Link">
+    <inertial>
+      <origin xyz="0.03124 0.00035 -0.08414" rpy="0.0 0.0 0.0" />
+      <mass value="1.74" />
+      <inertia ixx="0.00476933" ixy="-1.172e-05" ixz="3.271e-05" iyy="0.00545584" iyz="-2.946e-05" izz="0.00305316" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_roll_L_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_roll_L_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_roll_L_Joint" type="revolute">
+    <origin xyz="-0.032 0.0758 -0.00663" rpy="0.0 0.0 0.0" />
+    <parent link="proximal_pitch_L_Link" />
+    <child link="proximal_roll_L_Link" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-0.2617993877991494" upper="3.193952531149623" effort="150.0" velocity="18.3" />
+  </joint>
+  <link name="proximal_yaw_L_Link">
+    <inertial>
+      <origin xyz="-0.00428 0.00216 -0.09174" rpy="0.0 0.0 0.0" />
+      <mass value="1.15" />
+      <inertia ixx="0.0099418" ixy="6.47e-06" ixz="-2.5e-06" iyy="0.00955094" iyz="0.00020963" izz="0.00229701" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_yaw_L_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_yaw_L_Link_collision.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_yaw_L_Joint" type="revolute">
+    <origin xyz="0.032 0.0 -0.1374" rpy="0.0 0.0 0.0" />
+    <parent link="proximal_roll_L_Link" />
+    <child link="proximal_yaw_L_Link" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.6651914291880923" upper="1.4835298641951802" effort="60.0" velocity="22.52" />
+  </joint>
+  <link name="elbow_L_Link">
+    <inertial>
+      <origin xyz="-0.00061 -0.0264 -0.00455" rpy="0.0 0.0 0.0" />
+      <mass value="1.11" />
+      <inertia ixx="0.00127422" ixy="-6e-07" ixz="-2.815e-05" iyy="0.00150862" iyz="1.54e-05" izz="0.00107896" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/elbow_L_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/elbow_L_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="elbow_L_Joint" type="revolute">
+    <origin xyz="0.004 0.02972 -0.2126" rpy="0.0 0.0 0.0" />
+    <parent link="proximal_yaw_L_Link" />
+    <child link="elbow_L_Link" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.6179938779914944" upper="0.5235987755982988" effort="70.0" velocity="22.52" />
+  </joint>
+  <link name="wrist_yaw_L_Link">
+    <inertial>
+      <origin xyz="-0.00013 0.00206 -0.06635" rpy="0.0 0.0 0.0" />
+      <mass value="1.15" />
+      <inertia ixx="0.00312783" ixy="-1.87e-06" ixz="-5.07e-06" iyy="0.00297221" iyz="6.903e-05" izz="0.00104146" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_yaw_L_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_yaw_L_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wrist_yaw_L_Joint" type="revolute">
+    <origin xyz="-0.004 -0.02972 -0.0685" rpy="0.0 0.0 0.0" />
+    <parent link="elbow_L_Link" />
+    <child link="wrist_yaw_L_Link" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-1.7453292519943295" upper="1.3962634015954636" effort="20.0" velocity="17.8" />
+  </joint>
+  <link name="wrist_pitch_L_Link">
+    <inertial>
+      <origin xyz="0.00426 -0.0363 0.00013" rpy="0.0 0.0 0.0" />
+      <mass value="0.44" />
+      <inertia ixx="0.00022755" ixy="2.85e-06" ixz="-2.38e-06" iyy="0.00025709" iyz="-3e-08" izz="0.00025502" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_pitch_L_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_pitch_L_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wrist_pitch_L_Joint" type="revolute">
+    <origin xyz="0.0 0.0367 -0.1743" rpy="0.0 0.0 0.0" />
+    <parent link="wrist_yaw_L_Link" />
+    <child link="wrist_pitch_L_Link" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-0.7853981633974483" upper="0.7853981633974483" effort="20.0" velocity="17.8" />
+  </joint>
+  <link name="wrist_roll_L_Link">
+    <inertial>
+      <origin xyz="-0.02867 -0.00014 -0.04311" rpy="0.0 0.0 0.0" />
+      <mass value="0.24" />
+      <inertia ixx="0.00025857" ixy="5e-07" ixz="-8.01e-06" iyy="0.00036517" iyz="-4.6e-07" izz="0.00026664" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_roll_L_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_roll_L_Link_collision.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wrist_roll_L_Joint" type="revolute">
+    <origin xyz="0.0317 -0.0367 0.0" rpy="0.0 0.0 0.0" />
+    <parent link="wrist_pitch_L_Link" />
+    <child link="wrist_roll_L_Link" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="20.0" velocity="17.8" />
+  </joint>
+  <link name="proximal_pitch_R_Link">
+    <inertial>
+      <origin xyz="-0.00547 -0.07014 -0.00611" rpy="-0.0 0.0 -0.0" />
+      <mass value="2.21" />
+      <inertia ixx="0.00438539" ixy="1.065e-05" ixz="1.817e-05" iyy="0.00308183" iyz="-5.213e-05" izz="0.00349504" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_pitch_R_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_pitch_R_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_pitch_R_Joint" type="revolute">
+    <origin xyz="-0.00044 -0.09178 0.05474" rpy="0.0 0.0 0.0" />
+    <parent link="base_Link" />
+    <child link="proximal_pitch_R_Link" />
+    <axis xyz="0.0 0.9961947268929313 0.0871554135479712" />
+    <limit lower="-3.141592653589793" upper="2.600540585471551" effort="150.0" velocity="18.3" />
+  </joint>
+  <link name="proximal_roll_R_Link">
+    <inertial>
+      <origin xyz="0.03124 -0.00035 -0.08414" rpy="-0.0 0.0 -0.0" />
+      <mass value="1.74" />
+      <inertia ixx="0.00476933" ixy="1.172e-05" ixz="3.271e-05" iyy="0.00545584" iyz="2.946e-05" izz="0.00305316" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_roll_R_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_roll_R_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_roll_R_Joint" type="revolute">
+    <origin xyz="-0.032 -0.0758 -0.00663" rpy="-0.0 0.0 -0.0" />
+    <parent link="proximal_pitch_R_Link" />
+    <child link="proximal_roll_R_Link" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-3.193952531149623" upper="0.2617993877991494" effort="150.0" velocity="18.3" />
+  </joint>
+  <link name="proximal_yaw_R_Link">
+    <inertial>
+      <origin xyz="-0.00428 -0.00216 -0.09174" rpy="-0.0 0.0 -0.0" />
+      <mass value="1.15" />
+      <inertia ixx="0.0099418" ixy="-6.47e-06" ixz="-2.5e-06" iyy="0.00955094" iyz="-0.00020963" izz="0.00229701" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_yaw_R_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/proximal_yaw_R_Link_collision.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_yaw_R_Joint" type="revolute">
+    <origin xyz="0.032 -0.0 -0.1374" rpy="-0.0 0.0 -0.0" />
+    <parent link="proximal_roll_R_Link" />
+    <child link="proximal_yaw_R_Link" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-1.4835298641951802" upper="3.6651914291880923" effort="60.0" velocity="22.52" />
+  </joint>
+  <link name="elbow_R_Link">
+    <inertial>
+      <origin xyz="-0.00061 0.0264 -0.00455" rpy="-0.0 0.0 -0.0" />
+      <mass value="1.11" />
+      <inertia ixx="0.00127422" ixy="6e-07" ixz="-2.815e-05" iyy="0.00150862" iyz="-1.54e-05" izz="0.00107896" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/elbow_R_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/elbow_R_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="elbow_R_Joint" type="revolute">
+    <origin xyz="0.004 -0.02972 -0.2126" rpy="-0.0 0.0 -0.0" />
+    <parent link="proximal_yaw_R_Link" />
+    <child link="elbow_R_Link" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.6179938779914944" upper="0.5235987755982988" effort="70.0" velocity="22.52" />
+  </joint>
+  <link name="wrist_yaw_R_Link">
+    <inertial>
+      <origin xyz="-0.00013 -0.00206 -0.06635" rpy="-0.0 0.0 -0.0" />
+      <mass value="1.15" />
+      <inertia ixx="0.00312783" ixy="1.87e-06" ixz="-5.07e-06" iyy="0.00297221" iyz="-6.903e-05" izz="0.00104146" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_yaw_R_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_yaw_R_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wrist_yaw_R_Joint" type="revolute">
+    <origin xyz="-0.004 0.02972 -0.0685" rpy="-0.0 0.0 -0.0" />
+    <parent link="elbow_R_Link" />
+    <child link="wrist_yaw_R_Link" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-1.3962634015954636" upper="1.7453292519943295" effort="20.0" velocity="17.8" />
+  </joint>
+  <link name="wrist_pitch_R_Link">
+    <inertial>
+      <origin xyz="0.00426 0.0363 0.00013" rpy="-0.0 0.0 -0.0" />
+      <mass value="0.44" />
+      <inertia ixx="0.00022755" ixy="-2.85e-06" ixz="-2.38e-06" iyy="0.00025709" iyz="3e-08" izz="0.00025502" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_pitch_R_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_pitch_R_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wrist_pitch_R_Joint" type="revolute">
+    <origin xyz="0.0 -0.0367 -0.1743" rpy="-0.0 0.0 -0.0" />
+    <parent link="wrist_yaw_R_Link" />
+    <child link="wrist_pitch_R_Link" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-0.7853981633974483" upper="0.7853981633974483" effort="20.0" velocity="17.8" />
+  </joint>
+  <link name="wrist_roll_R_Link">
+    <inertial>
+      <origin xyz="-0.02867 0.00014 -0.04311" rpy="-0.0 0.0 -0.0" />
+      <mass value="0.24" />
+      <inertia ixx="0.00025857" ixy="-5e-07" ixz="-8.01e-06" iyy="0.00036517" iyz="4.6e-07" izz="0.00026664" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_roll_R_Link.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/tron2-robot-description/tron2a/DACH_TRON2A/meshes/wrist_roll_R_Link_collision.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wrist_roll_R_Joint" type="revolute">
+    <origin xyz="0.0317 0.0367 0.0" rpy="-0.0 0.0 -0.0" />
+    <parent link="wrist_pitch_R_Link" />
+    <child link="wrist_roll_R_Link" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="20.0" velocity="17.8" />
+  </joint>
+  <link name="d435_Link">
+    <inertial>
+      <mass value="0.001" />
+      <inertia ixx="1e-07" ixy="0.0" ixz="0.0" iyy="1e-07" iyz="0.0" izz="1e-07" />
+    </inertial>
+    <visual>
+      <geometry>
+        <box size="0.005 0.005 0.005" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="d435_Joint" type="fixed">
+    <origin xyz="0.0968 0.01759 -0.00409" rpy="0 2.7227 0" />
+    <parent link="base_Link" />
+    <child link="d435_Link" />
+  </joint>
+  <link name="d435_optical_frame">
+    <inertial>
+      <mass value="0.001" />
+      <inertia ixx="1e-07" ixy="0.0" ixz="0.0" iyy="1e-07" iyz="0.0" izz="1e-07" />
+    </inertial>
+  </link>
+  <joint name="d435_optical_Joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="d435_Link" />
+    <child link="d435_optical_frame" />
+  </joint>
+  <link name="l_mount">
+    <inertial>
+      <origin xyz="-0.00285741697914718 0.00108288053431767 -0.0169808713459416" rpy="0 0 0" />
+      <mass value="0.069" />
+      <inertia ixx="1.88365122313648e-05" ixy="4.89774353038097e-07" ixz="-3.61925327666321e-06" iyy="2.51530310830588e-05" iyz="6.19512991940014e-07" izz="2.40568066368163e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_mount.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_mount.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_wrist">
+    <inertial>
+      <origin xyz="-0.00354846481180995 0.00346683963964194 -0.0356860644390601" rpy="0 0 0" />
+      <mass value="0.2323" />
+      <inertia ixx="9.85362395199503e-05" ixy="5.02770548562397e-07" ixz="4.68412077745037e-06" iyy="0.000154874664631607" iyz="7.29983706603558e-06" izz="7.88065213908458e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_wrist.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_wrist.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_thumb_proximal">
+    <inertial>
+      <origin xyz="0.00079122509322412 0.00178311370157685 -0.0070198628440797" rpy="0 0 0" />
+      <mass value="0.011" />
+      <inertia ixx="8.42320385263259e-07" ixy="1.71664881640525e-08" ixz="2.74292134965297e-08" iyy="8.35979572393146e-07" iyz="2.26547787793189e-08" izz="6.60613148403527e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_thumb_proximal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_thumb_proximal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_thumb_proximal_abd">
+    <inertial>
+      <origin xyz="1.22552420694907e-05 -4.92144649815677e-06 -0.01356047482551" rpy="0 0 0" />
+      <mass value="0.0336" />
+      <inertia ixx="4.27386487958068e-06" ixy="5.51078127606528e-08" ixz="1.33429353972764e-08" iyy="4.36205472545732e-06" iyz="-7.49032109284105e-09" izz="1.23734737236337e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_thumb_proximal_abd.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_thumb_proximal_abd.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_thumb_middle">
+    <inertial>
+      <origin xyz="7.07487381503337e-07 4.31164926163312e-08 -0.0143055726350453" rpy="0 0 0" />
+      <mass value="0.0358" />
+      <inertia ixx="4.81959717165607e-06" ixy="-2.57766495533275e-10" ixz="3.27141649197626e-10" iyy="4.9285874374998e-06" iyz="5.19940321321675e-12" izz="1.32688022313704e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_thumb_middle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_thumb_middle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_thumb_distal">
+    <inertial>
+      <origin xyz="0.000144260462902216 0.00329034575150129 -0.00852343421818473" rpy="0 0 0" />
+      <mass value="0.0109" />
+      <inertia ixx="1.14879724057464e-06" ixy="4.50188207596091e-09" ixz="-1.23414929267335e-08" iyy="1.11226898451736e-06" iyz="2.42887144049061e-07" izz="3.47192760732869e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_thumb_distal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_thumb_distal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_thumb_tip" />
+  <link name="l_thumb_tip_sensor_frame">
+    <inertial>
+      <origin xyz="2.55640017673548e-07 -0.00167867647936207 -0.016998458605145" rpy="0 0 0" />
+      <mass value="0.0063" />
+      <inertia ixx="3.1034013322138e-07" ixy="-1.07611704558188e-11" ixz="1.37582206939111e-11" iyy="3.74638518858793e-07" iyz="5.98575576838725e-08" izz="2.52746044080694e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_thumb_tip_sensor_frame.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.78 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_thumb_tip_sensor_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_index_finger_proximal">
+    <inertial>
+      <origin xyz="-1.83183779682833e-09 0.00178136940467112 -0.00760138673359316" rpy="0 0 0" />
+      <mass value="0.0116" />
+      <inertia ixx="9.19684021204771e-07" ixy="5.28263310201174e-13" ixz="-2.26050912644904e-13" iyy="9.07912667632641e-07" iyz="9.11687065077694e-09" izz="7.89107764317312e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_index_finger_proximal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_index_finger_proximal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_index_finger_proximal_abd">
+    <inertial>
+      <origin xyz="-8.04676577889812e-08 -7.30404335338175e-07 -0.0187993794552261" rpy="0 0 0" />
+      <mass value="0.0339" />
+      <inertia ixx="7.01584133885442e-06" ixy="1.13787730544642e-10" ixz="1.19062449542943e-11" iyy="7.01558877908418e-06" iyz="1.9723346506284e-10" izz="9.14480410678107e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_index_finger_proximal_abd.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_index_finger_proximal_abd.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_index_finger_middle">
+    <inertial>
+      <origin xyz="5.07335165382715e-08 0.000247886788908191 -0.0190348353019487" rpy="0 0 0" />
+      <mass value="0.0212" />
+      <inertia ixx="2.40525408841247e-06" ixy="4.36771597549529e-11" ixz="1.01321951809911e-11" iyy="2.47626497450666e-06" iyz="-5.5737870397636e-08" izz="6.54181652505219e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_index_finger_middle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_index_finger_middle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_index_finger_distal">
+    <inertial>
+      <origin xyz="-0.000767405989437453 0.00278778948948809 -0.00722744221627336" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="3.85365233837681e-07" ixy="-1.01492849891084e-08" ixz="2.42952995434354e-08" iyy="4.59196561324216e-07" iyz="8.15452099525529e-08" izz="2.05966139273879e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_index_finger_distal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_index_finger_distal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_index_finger_tip" />
+  <link name="l_index_finger_tip_sensor_frame">
+    <inertial>
+      <origin xyz="-2.95150496191714e-07 -0.00147202588520486 -0.0149386735083934" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.00794408696373e-07" ixy="-1.11956877323173e-12" ixz="8.85069050657924e-12" iyy="1.14648629222638e-07" iyz="2.42394953652329e-08" izz="7.40912760502454e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_index_finger_tip_sensor_frame.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.78 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_index_finger_tip_sensor_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_middle_finger_proximal">
+    <inertial>
+      <origin xyz="-1.83183779690278e-09 0.00178136940467112 -0.00760138673359316" rpy="0 0 0" />
+      <mass value="0.0116" />
+      <inertia ixx="9.1968402120477e-07" ixy="5.28263310198286e-13" ixz="-2.26050912638339e-13" iyy="9.07912667632641e-07" iyz="9.11687065077708e-09" izz="7.89107764317311e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_middle_finger_proximal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_middle_finger_proximal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_middle_finger_proximal_abd">
+    <inertial>
+      <origin xyz="-8.04676577889812e-08 -7.30404335338276e-07 -0.0187993794552261" rpy="0 0 0" />
+      <mass value="0.0339" />
+      <inertia ixx="7.01584133885442e-06" ixy="1.13787730544644e-10" ixz="1.19062449542943e-11" iyy="7.01558877908418e-06" iyz="1.97233465063018e-10" izz="9.14480410678107e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_middle_finger_proximal_abd.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_middle_finger_proximal_abd.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_middle_finger_middle">
+    <inertial>
+      <origin xyz="5.07335165383798e-08 0.000247886788908191 -0.0190348353019487" rpy="0 0 0" />
+      <mass value="0.0212" />
+      <inertia ixx="2.40525408841247e-06" ixy="4.36771597549508e-11" ixz="1.01321951809422e-11" iyy="2.47626497450666e-06" iyz="-5.5737870397636e-08" izz="6.54181652505219e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_middle_finger_middle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_middle_finger_middle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_middle_finger_distal">
+    <inertial>
+      <origin xyz="-0.000767405989437453 0.00278778948948809 -0.00722744221627336" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="3.85365233837681e-07" ixy="-1.01492849891084e-08" ixz="2.42952995434354e-08" iyy="4.59196561324216e-07" iyz="8.15452099525529e-08" izz="2.05966139273879e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_middle_finger_distal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_middle_finger_distal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_middle_finger_tip" />
+  <link name="l_middle_finger_tip_sensor_frame">
+    <inertial>
+      <origin xyz="-2.95150496191714e-07 -0.00147202588520486 -0.0149386735083934" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.00794408696373e-07" ixy="-1.11956877323173e-12" ixz="8.85069050657924e-12" iyy="1.14648629222638e-07" iyz="2.42394953652329e-08" izz="7.40912760502454e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_middle_finger_tip_sensor_frame.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.78 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_middle_finger_tip_sensor_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_ring_finger_proximal">
+    <inertial>
+      <origin xyz="-1.83183779727503e-09 0.00178136940467112 -0.00760138673359316" rpy="0 0 0" />
+      <mass value="0.0116" />
+      <inertia ixx="9.1968402120477e-07" ixy="5.2826331018857e-13" ixz="-2.26050912608214e-13" iyy="9.0791266763264e-07" iyz="9.11687065077684e-09" izz="7.89107764317312e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_ring_finger_proximal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_ring_finger_proximal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_ring_finger_proximal_abd">
+    <inertial>
+      <origin xyz="-8.04676577889812e-08 -7.30404335338276e-07 -0.0187993794552261" rpy="0 0 0" />
+      <mass value="0.0339" />
+      <inertia ixx="7.01584133885442e-06" ixy="1.13787730544642e-10" ixz="1.19062449542943e-11" iyy="7.01558877908418e-06" iyz="1.9723346506302e-10" izz="9.14480410678107e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_ring_finger_proximal_abd.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_ring_finger_proximal_abd.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_ring_finger_middle">
+    <inertial>
+      <origin xyz="5.07335165382174e-08 0.000247886788908191 -0.0190348353019487" rpy="0 0 0" />
+      <mass value="0.0212" />
+      <inertia ixx="2.40525408841247e-06" ixy="4.367715975495e-11" ixz="1.01321951810082e-11" iyy="2.47626497450666e-06" iyz="-5.5737870397636e-08" izz="6.54181652505219e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_ring_finger_middle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_ring_finger_middle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_ring_finger_distal">
+    <inertial>
+      <origin xyz="-0.000767405989437453 0.00278778948948809 -0.00722744221627336" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="3.85365233837681e-07" ixy="-1.01492849891084e-08" ixz="2.42952995434354e-08" iyy="4.59196561324216e-07" iyz="8.15452099525529e-08" izz="2.05966139273879e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_ring_finger_distal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_ring_finger_distal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_ring_finger_tip" />
+  <link name="l_ring_finger_tip_sensor_frame">
+    <inertial>
+      <origin xyz="-2.95150496191714e-07 -0.00147202588520486 -0.0149386735083934" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.00794408696373e-07" ixy="-1.11956877323173e-12" ixz="8.85069050657924e-12" iyy="1.14648629222638e-07" iyz="2.42394953652329e-08" izz="7.40912760502454e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_ring_finger_tip_sensor_frame.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.78 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_ring_finger_tip_sensor_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_pinky_proximal">
+    <inertial>
+      <origin xyz="2.12812591107442e-07 0.00178135727369686 -0.0076014493665863" rpy="0 0 0" />
+      <mass value="0.0116" />
+      <inertia ixx="9.19664071567262e-07" ixy="1.95991179054896e-12" ixz="5.4796128616458e-12" iyy="9.07907902756333e-07" iyz="9.11613217431931e-09" izz="7.89108892122655e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_pinky_proximal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_pinky_proximal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_pinky_proximal_abd">
+    <inertial>
+      <origin xyz="-1.55648567798391e-06 -5.4540441831333e-07 -0.0167849719816953" rpy="0 0 0" />
+      <mass value="0.0304" />
+      <inertia ixx="5.37945677539697e-06" ixy="1.12253837519393e-10" ixz="1.64159690323259e-10" iyy="5.38012308975744e-06" iyz="2.32497167576713e-10" izz="8.1770981465718e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_pinky_proximal_abd.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_pinky_proximal_abd.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_pinky_middle">
+    <inertial>
+      <origin xyz="3.23236154986141e-07 0.000264490618214145 -0.0178806678503094" rpy="0 0 0" />
+      <mass value="0.0188" />
+      <inertia ixx="1.98647409664573e-06" ixy="4.62366243544298e-11" ixz="-4.73747915317587e-12" iyy="2.05807093186236e-06" iyz="-4.70563185846108e-08" izz="5.86414432805737e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_pinky_middle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_pinky_middle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_pinky_distal">
+    <inertial>
+      <origin xyz="-0.000767406006087128 0.00278778946299604 -0.00722744296792172" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="3.85365226867687e-07" ixy="-1.0149285220663e-08" ixz="2.42953001453567e-08" iyy="4.59196554836239e-07" iyz="8.15452100326287e-08" izz="2.05966142044511e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_pinky_distal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_pinky_distal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="l_pinky_tip" />
+  <link name="l_pinky_tip_sensor_frame">
+    <inertial>
+      <origin xyz="-2.95135842102995e-07 -0.00147202593459025 -0.0149386744633849" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.00794407588169e-07" ixy="-1.11963449831131e-12" ixz="8.85112755780859e-12" iyy="1.1464862866431e-07" iyz="2.42394945615034e-08" izz="7.40912757199509e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_pinky_tip_sensor_frame.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.78 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/left/l_pinky_tip_sensor_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="l_wrist_fixed" type="fixed">
+    <origin xyz="0.003 -0.00030011 -0.0285" rpy="0 0 0" />
+    <parent link="l_mount" />
+    <child link="l_wrist" />
+  </joint>
+  <joint name="l_thumb_cmc_flex" type="revolute">
+    <origin xyz="0.017208 -0.00813799 -0.016459" rpy="1.6615 -1.0591 -1.9919" />
+    <parent link="l_wrist" />
+    <child link="l_thumb_proximal" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.1870" upper="1.2910" effort="0.6000" velocity="8.587" />
+  </joint>
+  <joint name="l_thumb_cmc_abd" type="revolute">
+    <origin xyz="0.00025789 0.00063167 -0.014161" rpy="-0.20529 0.70051 -0.025238" />
+    <parent link="l_thumb_proximal" />
+    <child link="l_thumb_proximal_abd" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.4840" upper="0.6980" effort="0.6000" velocity="11.1" />
+  </joint>
+  <joint name="l_thumb_mcp" type="revolute">
+    <origin xyz="-4.3136E-05 2.4905E-05 -0.033496" rpy="0 0.087266 -0.5236" />
+    <parent link="l_thumb_proximal_abd" />
+    <child link="l_thumb_middle" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="12.86" />
+  </joint>
+  <joint name="l_thumb_ip" type="revolute">
+    <origin xyz="0 0 -0.035" rpy="0 0 0" />
+    <parent link="l_thumb_middle" />
+    <child link="l_thumb_distal" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="13.5" />
+  </joint>
+  <joint name="l_thumb_tip_fixed" type="fixed">
+    <origin xyz="0 0 -0.029787" rpy="0 0 0" />
+    <parent link="l_thumb_distal" />
+    <child link="l_thumb_tip" />
+  </joint>
+  <joint name="l_thumb_tip_sensor_frame_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="l_thumb_distal" />
+    <child link="l_thumb_tip_sensor_frame" />
+  </joint>
+  <joint name="l_index_finger_mcp_flex" type="revolute">
+    <origin xyz="0.0226524627568 0.00332515961136 -0.0699778502786" rpy="0.0397801377023 -0.136929341253 -0.10040392464" />
+    <parent link="l_wrist" />
+    <child link="l_index_finger_proximal" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="2.0000" velocity="8.203" />
+  </joint>
+  <joint name="l_index_finger_mcp_abd" type="revolute">
+    <origin xyz="0 0.00120098019222331 -0.014499999983839" rpy="0 0 0" />
+    <parent link="l_index_finger_proximal" />
+    <child link="l_index_finger_proximal_abd" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.6980" upper="0.6980" effort="0.2000" velocity="8.11" />
+  </joint>
+  <joint name="l_index_finger_pip" type="revolute">
+    <origin xyz="0 0 -0.0376" rpy="0 0 0" />
+    <parent link="l_index_finger_proximal_abd" />
+    <child link="l_index_finger_middle" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="2.0940" effort="0.3000" velocity="12.86" />
+  </joint>
+  <joint name="l_index_finger_dip" type="revolute">
+    <origin xyz="0 0 -0.0295" rpy="0 0 0" />
+    <parent link="l_index_finger_middle" />
+    <child link="l_index_finger_distal" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="13.5" />
+  </joint>
+  <joint name="l_index_finger_tip_fixed" type="fixed">
+    <origin xyz="0 0 -0.02475" rpy="0 0 0" />
+    <parent link="l_index_finger_distal" />
+    <child link="l_index_finger_tip" />
+  </joint>
+  <joint name="l_index_finger_tip_sensor_frame_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="l_index_finger_distal" />
+    <child link="l_index_finger_tip_sensor_frame" />
+  </joint>
+  <joint name="l_middle_finger_mcp_flex" type="revolute">
+    <origin xyz="0.000943141345119 0.00830301425767 -0.073915268279" rpy="0.0339135947071 0.0111579717229 0.000715284906306" />
+    <parent link="l_wrist" />
+    <child link="l_middle_finger_proximal" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="2.0000" velocity="8.203" />
+  </joint>
+  <joint name="l_middle_finger_mcp_abd" type="revolute">
+    <origin xyz="0 0.00120098019222334 -0.0144999999838389" rpy="0 0 0" />
+    <parent link="l_middle_finger_proximal" />
+    <child link="l_middle_finger_proximal_abd" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.6980" upper="0.6980" effort="0.2000" velocity="8.11" />
+  </joint>
+  <joint name="l_middle_finger_pip" type="revolute">
+    <origin xyz="0 0 -0.0376" rpy="0 0 0" />
+    <parent link="l_middle_finger_proximal_abd" />
+    <child link="l_middle_finger_middle" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="2.0940" effort="0.3000" velocity="12.86" />
+  </joint>
+  <joint name="l_middle_finger_dip" type="revolute">
+    <origin xyz="0 0 -0.0295" rpy="0 0 0" />
+    <parent link="l_middle_finger_middle" />
+    <child link="l_middle_finger_distal" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="13.5" />
+  </joint>
+  <joint name="l_middle_finger_tip_fixed" type="fixed">
+    <origin xyz="0 0 -0.02475" rpy="0 0 0" />
+    <parent link="l_middle_finger_distal" />
+    <child link="l_middle_finger_tip" />
+  </joint>
+  <joint name="l_middle_finger_tip_sensor_frame_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="l_middle_finger_distal" />
+    <child link="l_middle_finger_tip_sensor_frame" />
+  </joint>
+  <joint name="l_ring_finger_mcp_flex" type="revolute">
+    <origin xyz="-0.019751723469 0.00559293116596 -0.0653973236896" rpy="0.0166629517385 0.141753986952 0.0683208000421" />
+    <parent link="l_wrist" />
+    <child link="l_ring_finger_proximal" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="2.0000" velocity="8.203" />
+  </joint>
+  <joint name="l_ring_finger_mcp_abd" type="revolute">
+    <origin xyz="0 0.00120098019222327 -0.014499999983839" rpy="0 0 0" />
+    <parent link="l_ring_finger_proximal" />
+    <child link="l_ring_finger_proximal_abd" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.6980" upper="0.6980" effort="0.2000" velocity="8.11" />
+  </joint>
+  <joint name="l_ring_finger_pip" type="revolute">
+    <origin xyz="0 0 -0.0376" rpy="0 0 0" />
+    <parent link="l_ring_finger_proximal_abd" />
+    <child link="l_ring_finger_middle" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="2.0940" effort="0.3000" velocity="12.86" />
+  </joint>
+  <joint name="l_ring_finger_dip" type="revolute">
+    <origin xyz="0 0 -0.0295" rpy="0 0 0" />
+    <parent link="l_ring_finger_middle" />
+    <child link="l_ring_finger_distal" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="13.5" />
+  </joint>
+  <joint name="l_ring_finger_tip_fixed" type="fixed">
+    <origin xyz="0 0 -0.02475" rpy="0 0 0" />
+    <parent link="l_ring_finger_distal" />
+    <child link="l_ring_finger_tip" />
+  </joint>
+  <joint name="l_ring_finger_tip_sensor_frame_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="l_ring_finger_distal" />
+    <child link="l_ring_finger_tip_sensor_frame" />
+  </joint>
+  <joint name="l_pinky_mcp_flex" type="revolute">
+    <origin xyz="-0.0373572395895 0.000733760688924 -0.0552915271676" rpy="0.00981701706873 0.24897582673 0.136025147159" />
+    <parent link="l_wrist" />
+    <child link="l_pinky_proximal" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="2.0000" velocity="8.203" />
+  </joint>
+  <joint name="l_pinky_mcp_abd" type="revolute">
+    <origin xyz="0 0.00120098026250511 -0.0145000000235719" rpy="0 0 0" />
+    <parent link="l_pinky_proximal" />
+    <child link="l_pinky_proximal_abd" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.6980" upper="0.6980" effort="0.2000" velocity="8.11" />
+  </joint>
+  <joint name="l_pinky_pip" type="revolute">
+    <origin xyz="-9.99999999990349E-05 0 -0.0336" rpy="0 0 0" />
+    <parent link="l_pinky_proximal_abd" />
+    <child link="l_pinky_middle" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="2.0940" effort="0.3000" velocity="12.86" />
+  </joint>
+  <joint name="l_pinky_dip" type="revolute">
+    <origin xyz="0 0 -0.0275" rpy="0 0 0" />
+    <parent link="l_pinky_middle" />
+    <child link="l_pinky_distal" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="13.5" />
+  </joint>
+  <joint name="l_pinky_tip_fixed" type="fixed">
+    <origin xyz="0 0 -0.02475" rpy="0 0 0" />
+    <parent link="l_pinky_distal" />
+    <child link="l_pinky_tip" />
+  </joint>
+  <joint name="l_pinky_tip_sensor_frame_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="l_pinky_distal" />
+    <child link="l_pinky_tip_sensor_frame" />
+  </joint>
+  <joint name="tron2_l_hand_mount" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="l_adapter" />
+    <child link="l_mount" />
+  </joint>
+  <link name="r_mount">
+    <inertial>
+      <origin xyz="-0.00285955798828514 -0.00108266456258402 -0.0169824080918136" rpy="0 0 0" />
+      <mass value="0.069" />
+      <inertia ixx="1.88383383719118e-05" ixy="-4.89630318986146e-07" ixz="-3.62094690649355e-06" iyy="2.51546999610975e-05" iyz="-6.20117672157845e-07" izz="2.40566043667912e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_mount.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_mount.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_wrist">
+    <inertial>
+      <origin xyz="-0.00354289960216114 -0.00346747236064104 -0.0356950477107829" rpy="0 0 0" />
+      <mass value="0.2323" />
+      <inertia ixx="9.85805046027055e-05" ixy="-5.21545995919675e-07" ixz="4.69877332365686e-06" iyy="0.000154959113329145" iyz="-7.307300403419e-06" izz="7.88501370904413e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_wrist.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_wrist.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_thumb_proximal">
+    <inertial>
+      <origin xyz="0.000853657429950494 -0.00195618452655939 -0.0073180857322072" rpy="0 0 0" />
+      <mass value="0.011" />
+      <inertia ixx="8.07001987681193e-07" ixy="-2.76970722043947e-08" ixz="2.8571196010973e-08" iyy="8.07898105945808e-07" iyz="-8.77269995533649e-09" izz="6.37878016479553e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_thumb_proximal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_thumb_proximal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_thumb_proximal_abd">
+    <inertial>
+      <origin xyz="1.27934027458564e-05 6.47331010436739e-06 -0.0130543616151469" rpy="0 0 0" />
+      <mass value="0.0336" />
+      <inertia ixx="4.11671493729103e-06" ixy="-5.9929784662906e-08" ixz="1.30616608491388e-08" iyy="4.19675217766626e-06" iyz="8.09095132539748e-09" izz="1.23568384428672e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_thumb_proximal_abd.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_thumb_proximal_abd.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_thumb_middle">
+    <inertial>
+      <origin xyz="-4.92924283153409e-05 4.31168707134176e-08 -0.0143055726354766" rpy="0 0 0" />
+      <mass value="0.0358" />
+      <inertia ixx="4.81959717162669e-06" ixy="-2.57766425883297e-10" ixz="3.27141642541921e-10" iyy="4.92858743739004e-06" iyz="5.19951983287786e-12" izz="1.32688022322439e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_thumb_middle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_thumb_middle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_thumb_distal">
+    <inertial>
+      <origin xyz="-0.000170796485333386 -0.00316013482825475 -0.00824529757067696" rpy="0 0 0" />
+      <mass value="0.0109" />
+      <inertia ixx="1.17377158651223e-06" ixy="4.21121501591565e-09" ixz="1.17472430627027e-08" iyy="1.13506580203293e-06" iyz="-2.43030491176421e-07" izz="3.53328481700069e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_thumb_distal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_thumb_distal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_thumb_tip" />
+  <link name="r_thumb_tip_sensor_frame">
+    <inertial>
+      <origin xyz="-2.55623113023804e-07 0.00176029918913101 -0.0169902000177567" rpy="0 0 0" />
+      <mass value="0.0063" />
+      <inertia ixx="3.1034013318208e-07" ixy="-1.06945629878966e-11" ixz="-1.38094188415299e-11" iyy="3.75210682900038e-07" iyz="-5.92693636401213e-08" izz="2.52173880256309e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_thumb_tip_sensor_frame.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.78 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_thumb_tip_sensor_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_index_finger_proximal">
+    <inertial>
+      <origin xyz="1.83161025002185e-09 -0.00178136940445361 -0.00760138673373379" rpy="0 0 0" />
+      <mass value="0.0116" />
+      <inertia ixx="9.19684021219304e-07" ixy="5.28247185749756e-13" ixz="2.26060089849787e-13" iyy="9.07912667640505e-07" iyz="-9.11687066972159e-09" izz="7.89107764311872e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_index_finger_proximal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_index_finger_proximal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_index_finger_proximal_abd">
+    <inertial>
+      <origin xyz="8.04675146186652e-08 7.30403684727838e-07 -0.0187993794550997" rpy="0 0 0" />
+      <mass value="0.0339" />
+      <inertia ixx="7.0158413388037e-06" ixy="1.13787856174592e-10" ixz="-1.19062498369979e-11" iyy="7.01558877903507e-06" iyz="-1.97233402202639e-10" izz="9.14480410679966e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_index_finger_proximal_abd.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_index_finger_proximal_abd.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_index_finger_middle">
+    <inertial>
+      <origin xyz="-5.07335390506177e-08 -0.000247886788910862 -0.0190348353019456" rpy="0 0 0" />
+      <mass value="0.0212" />
+      <inertia ixx="2.40525408841305e-06" ixy="4.36771620897442e-11" ixz="-1.01321951275633e-11" iyy="2.47626497450938e-06" iyz="5.57378703986573e-08" izz="6.54181652504255e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_index_finger_middle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_index_finger_middle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_index_finger_distal">
+    <inertial>
+      <origin xyz="0.00076740598891297 -0.00278778948855706 -0.00722744222280641" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="3.85365233690713e-07" ixy="-1.01492850924046e-08" ixz="-2.4295299600468e-08" iyy="4.59196561041464e-07" iyz="-8.15452100629746e-08" izz="2.05966139257898e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_index_finger_distal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_index_finger_distal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_index_finger_tip" />
+  <link name="r_index_finger_tip_sensor_frame">
+    <inertial>
+      <origin xyz="2.95150204250277e-07 0.00147202588519464 -0.0149386735115629" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.00794408739871e-07" ixy="-1.11956678585288e-12" ixz="-8.85068155951574e-12" iyy="1.14648629251251e-07" iyz="-2.42394954108166e-08" izz="7.40912760668819e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_index_finger_tip_sensor_frame.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.78 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_index_finger_tip_sensor_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_middle_finger_proximal">
+    <inertial>
+      <origin xyz="1.83161025002185e-09 -0.00178136940445361 -0.00760138673373379" rpy="0 0 0" />
+      <mass value="0.0116" />
+      <inertia ixx="9.19684021219304e-07" ixy="5.28247185749756e-13" ixz="2.26060089847088e-13" iyy="9.07912667640505e-07" iyz="-9.11687066972159e-09" izz="7.89107764311872e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_middle_finger_proximal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_middle_finger_proximal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_middle_finger_proximal_abd">
+    <inertial>
+      <origin xyz="8.04675146186652e-08 7.30403684727974e-07 -0.0187993794550997" rpy="0 0 0" />
+      <mass value="0.0339" />
+      <inertia ixx="7.0158413388037e-06" ixy="1.13787856174592e-10" ixz="-1.19062498369979e-11" iyy="7.01558877903507e-06" iyz="-1.97233402202727e-10" izz="9.14480410679966e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_middle_finger_proximal_abd.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_middle_finger_proximal_abd.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_middle_finger_middle">
+    <inertial>
+      <origin xyz="-5.07335390506177e-08 -0.000247886788910862 -0.0190348353019456" rpy="0 0 0" />
+      <mass value="0.0212" />
+      <inertia ixx="2.40525408841305e-06" ixy="4.36771620897459e-11" ixz="-1.01321951275497e-11" iyy="2.47626497450938e-06" iyz="5.57378703986573e-08" izz="6.54181652504255e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_middle_finger_middle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_middle_finger_middle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_middle_finger_distal">
+    <inertial>
+      <origin xyz="0.00076740598891297 -0.00278778948855706 -0.00722744222280641" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="3.85365233690714e-07" ixy="-1.01492850924046e-08" ixz="-2.4295299600468e-08" iyy="4.59196561041464e-07" iyz="-8.15452100629747e-08" izz="2.05966139257898e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_middle_finger_distal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_middle_finger_distal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_middle_finger_tip" />
+  <link name="r_middle_finger_tip_sensor_frame">
+    <inertial>
+      <origin xyz="2.95150204250277e-07 0.00147202588519464 -0.0149386735115629" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.00794408739871e-07" ixy="-1.11956678585288e-12" ixz="-8.85068155951574e-12" iyy="1.14648629251251e-07" iyz="-2.42394954108166e-08" izz="7.40912760668819e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_middle_finger_tip_sensor_frame.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.78 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_middle_finger_tip_sensor_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_ring_finger_proximal">
+    <inertial>
+      <origin xyz="1.83161025017075e-09 -0.00178136940445361 -0.00760138673373379" rpy="0 0 0" />
+      <mass value="0.0116" />
+      <inertia ixx="9.19684021219303e-07" ixy="5.2824718574533e-13" ixz="2.26060089833958e-13" iyy="9.07912667640505e-07" iyz="-9.11687066972156e-09" izz="7.89107764311872e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_ring_finger_proximal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_ring_finger_proximal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_ring_finger_proximal_abd">
+    <inertial>
+      <origin xyz="8.04675146186652e-08 7.3040368472784e-07 -0.0187993794550997" rpy="0 0 0" />
+      <mass value="0.0339" />
+      <inertia ixx="7.0158413388037e-06" ixy="1.13787856174592e-10" ixz="-1.19062498369979e-11" iyy="7.01558877903507e-06" iyz="-1.9723340220264e-10" izz="9.14480410679966e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_ring_finger_proximal_abd.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_ring_finger_proximal_abd.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_ring_finger_middle">
+    <inertial>
+      <origin xyz="-5.07335390505635e-08 -0.000247886788910862 -0.0190348353019456" rpy="0 0 0" />
+      <mass value="0.0212" />
+      <inertia ixx="2.40525408841305e-06" ixy="4.36771620897457e-11" ixz="-1.01321951275779e-11" iyy="2.47626497450938e-06" iyz="5.57378703986573e-08" izz="6.54181652504255e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_ring_finger_middle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_ring_finger_middle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_ring_finger_distal">
+    <inertial>
+      <origin xyz="0.00076740598891297 -0.00278778948855706 -0.00722744222280641" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="3.85365233690714e-07" ixy="-1.01492850924046e-08" ixz="-2.4295299600468e-08" iyy="4.59196561041464e-07" iyz="-8.15452100629746e-08" izz="2.05966139257898e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_ring_finger_distal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_ring_finger_distal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_ring_finger_tip" />
+  <link name="r_ring_finger_tip_sensor_frame">
+    <inertial>
+      <origin xyz="2.95150204250277e-07 0.00147202588519464 -0.0149386735115629" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.00794408739871e-07" ixy="-1.11956678585288e-12" ixz="-8.85068155951574e-12" iyy="1.14648629251251e-07" iyz="-2.42394954108166e-08" izz="7.40912760668819e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_ring_finger_tip_sensor_frame.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.78 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_ring_finger_tip_sensor_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_pinky_proximal">
+    <inertial>
+      <origin xyz="-2.12647665764062e-07 -0.00178135647039668 -0.00760144900209861" rpy="0 0 0" />
+      <mass value="0.0116" />
+      <inertia ixx="9.19664045720297e-07" ixy="1.97416924666018e-12" ixz="-5.47629031711395e-12" iyy="9.07907928441544e-07" iyz="-9.11609971605222e-09" izz="7.89108884463772e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_pinky_proximal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_pinky_proximal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_pinky_proximal_abd">
+    <inertial>
+      <origin xyz="1.55646906608809e-06 5.45320202995785e-07 -0.0167849719552996" rpy="0 0 0" />
+      <mass value="0.0304" />
+      <inertia ixx="5.37945679675879e-06" ixy="1.12278427349778e-10" ixz="-1.64165357379841e-10" iyy="5.38012309356491e-06" iyz="-2.32489803821551e-10" izz="8.17709812022935e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_pinky_proximal_abd.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_pinky_proximal_abd.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_pinky_middle">
+    <inertial>
+      <origin xyz="-3.23236358886277e-07 -0.000264490618234346 -0.0178806678504514" rpy="0 0 0" />
+      <mass value="0.0188" />
+      <inertia ixx="1.98647409646703e-06" ixy="4.62365895207266e-11" ixz="4.73744493481682e-12" iyy="2.05807093165979e-06" iyz="4.70563185910699e-08" izz="5.86414432802369e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_pinky_middle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_pinky_middle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_pinky_distal">
+    <inertial>
+      <origin xyz="0.000767405973014053 -0.00278778950304728 -0.00722744221285949" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="3.85365233924147e-07" ixy="-1.01492845925988e-08" ixz="-2.42952998025558e-08" iyy="4.59196561641253e-07" iyz="-8.1545209923448e-08" izz="2.05966139660045e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_pinky_distal.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_pinky_distal.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="r_pinky_tip" />
+  <link name="r_pinky_tip_sensor_frame">
+    <inertial>
+      <origin xyz="2.95138642793081e-07 0.00147202588400987 -0.0149386735089922" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.00794408761953e-07" ixy="-1.11958303792225e-12" ixz="-8.85096102984355e-12" iyy="1.14648629342808e-07" iyz="-2.4239495455377e-08" izz="7.40912760704386e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_pinky_tip_sensor_frame.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.55 0.78 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/wuji-description/hand2/hand2_beta2/body/meshes/right/r_pinky_tip_sensor_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="r_wrist_fixed" type="fixed">
+    <origin xyz="0.003 0.00025016 -0.0285" rpy="0 0 1.6399E-05" />
+    <parent link="r_mount" />
+    <child link="r_wrist" />
+  </joint>
+  <joint name="r_thumb_cmc_flex" type="revolute">
+    <origin xyz="0.0172101334567 0.00813795777212 -0.016457" rpy="-1.6617 -1.059 1.992083601" />
+    <parent link="r_wrist" />
+    <child link="r_thumb_proximal" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.1870" upper="1.2910" effort="0.6000" velocity="8.587" />
+  </joint>
+  <joint name="r_thumb_cmc_abd" type="revolute">
+    <origin xyz="0.000247879062961599 -0.000536579546410674 -0.0147535404706145" rpy="0.205291970332105 0.70050871717831 0.0252378802492596" />
+    <parent link="r_thumb_proximal" />
+    <child link="r_thumb_proximal_abd" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.4840" upper="0.6980" effort="0.6000" velocity="11.1" />
+  </joint>
+  <joint name="r_thumb_mcp" type="revolute">
+    <origin xyz="0 0 -0.032500002798739" rpy="0 0.0872664625995901 0.567232006897994" />
+    <parent link="r_thumb_proximal_abd" />
+    <child link="r_thumb_middle" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="12.86" />
+  </joint>
+  <joint name="r_thumb_ip" type="revolute">
+    <origin xyz="-5E-05 0 -0.035" rpy="0 0 0" />
+    <parent link="r_thumb_middle" />
+    <child link="r_thumb_distal" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="13.5" />
+  </joint>
+  <joint name="r_thumb_tip_fixed" type="fixed">
+    <origin xyz="0 0 -0.02978" rpy="0 0 0" />
+    <parent link="r_thumb_distal" />
+    <child link="r_thumb_tip" />
+  </joint>
+  <joint name="r_thumb_tip_sensor_frame_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="r_thumb_distal" />
+    <child link="r_thumb_tip_sensor_frame" />
+  </joint>
+  <joint name="r_index_finger_mcp_flex" type="revolute">
+    <origin xyz="0.0226609454742 -0.00332513161729 -0.069975" rpy="-0.039792 -0.13705 0.100403601" />
+    <parent link="r_wrist" />
+    <child link="r_index_finger_proximal" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="2.0000" velocity="8.203" />
+  </joint>
+  <joint name="r_index_finger_mcp_abd" type="revolute">
+    <origin xyz="0 -0.00120098018725688 -0.0145000000001075" rpy="0 0 0" />
+    <parent link="r_index_finger_proximal" />
+    <child link="r_index_finger_proximal_abd" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.6980" upper="0.6980" effort="0.2000" velocity="8.11" />
+  </joint>
+  <joint name="r_index_finger_pip" type="revolute">
+    <origin xyz="0 0 -0.0376000000000001" rpy="0 0 0" />
+    <parent link="r_index_finger_proximal_abd" />
+    <child link="r_index_finger_middle" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="2.0940" effort="0.3000" velocity="12.86" />
+  </joint>
+  <joint name="r_index_finger_dip" type="revolute">
+    <origin xyz="0 0 -0.0295000000000005" rpy="0 0 0" />
+    <parent link="r_index_finger_middle" />
+    <child link="r_index_finger_distal" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="13.5" />
+  </joint>
+  <joint name="r_index_finger_tip_fixed" type="fixed">
+    <origin xyz="0 0 -0.02475" rpy="0 0 0" />
+    <parent link="r_index_finger_distal" />
+    <child link="r_index_finger_tip" />
+  </joint>
+  <joint name="r_index_finger_tip_sensor_frame_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="r_index_finger_distal" />
+    <child link="r_index_finger_tip_sensor_frame" />
+  </joint>
+  <joint name="r_middle_finger_mcp_flex" type="revolute">
+    <origin xyz="0.000952063839631 -0.00830297561401 -0.07392" rpy="-0.03391 0.011037 -0.000715349" />
+    <parent link="r_wrist" />
+    <child link="r_middle_finger_proximal" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="2.0000" velocity="8.203" />
+  </joint>
+  <joint name="r_middle_finger_mcp_abd" type="revolute">
+    <origin xyz="0 -0.00120098018725689 -0.0145000000001074" rpy="0 0 0" />
+    <parent link="r_middle_finger_proximal" />
+    <child link="r_middle_finger_proximal_abd" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.6980" upper="0.6980" effort="0.2000" velocity="8.11" />
+  </joint>
+  <joint name="r_middle_finger_pip" type="revolute">
+    <origin xyz="0 0 -0.0376000000000002" rpy="0 0 0" />
+    <parent link="r_middle_finger_proximal_abd" />
+    <child link="r_middle_finger_middle" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="2.0940" effort="0.3000" velocity="12.86" />
+  </joint>
+  <joint name="r_middle_finger_dip" type="revolute">
+    <origin xyz="0 0 -0.0295000000000004" rpy="0 0 0" />
+    <parent link="r_middle_finger_middle" />
+    <child link="r_middle_finger_distal" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="13.5" />
+  </joint>
+  <joint name="r_middle_finger_tip_fixed" type="fixed">
+    <origin xyz="0 0 -0.02475" rpy="0 0 0" />
+    <parent link="r_middle_finger_distal" />
+    <child link="r_middle_finger_tip" />
+  </joint>
+  <joint name="r_middle_finger_tip_sensor_frame_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="r_middle_finger_distal" />
+    <child link="r_middle_finger_tip_sensor_frame" />
+  </joint>
+  <joint name="r_ring_finger_mcp_flex" type="revolute">
+    <origin xyz="-0.0197440917212 -0.00559293621739 -0.0654" rpy="-0.016655 0.14163 -0.068319399" />
+    <parent link="r_wrist" />
+    <child link="r_ring_finger_proximal" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="2.0000" velocity="8.203" />
+  </joint>
+  <joint name="r_ring_finger_mcp_abd" type="revolute">
+    <origin xyz="0 -0.00120098018725689 -0.0145000000001074" rpy="0 0 0" />
+    <parent link="r_ring_finger_proximal" />
+    <child link="r_ring_finger_proximal_abd" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.6980" upper="0.6980" effort="0.2000" velocity="8.11" />
+  </joint>
+  <joint name="r_ring_finger_pip" type="revolute">
+    <origin xyz="0 0 -0.0376000000000001" rpy="0 0 0" />
+    <parent link="r_ring_finger_proximal_abd" />
+    <child link="r_ring_finger_middle" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="2.0940" effort="0.3000" velocity="12.86" />
+  </joint>
+  <joint name="r_ring_finger_dip" type="revolute">
+    <origin xyz="0 0 -0.0295000000000005" rpy="0 0 0" />
+    <parent link="r_ring_finger_middle" />
+    <child link="r_ring_finger_distal" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="13.5" />
+  </joint>
+  <joint name="r_ring_finger_tip_fixed" type="fixed">
+    <origin xyz="0 0 -0.02475" rpy="0 0 0" />
+    <parent link="r_ring_finger_distal" />
+    <child link="r_ring_finger_tip" />
+  </joint>
+  <joint name="r_ring_finger_tip_sensor_frame_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="r_ring_finger_distal" />
+    <child link="r_ring_finger_tip_sensor_frame" />
+  </joint>
+  <joint name="r_pinky_mcp_flex" type="revolute">
+    <origin xyz="-0.0373510120379 -0.000733757480852 -0.055296" rpy="-0.029938 0.24886 -0.136016399" />
+    <parent link="r_wrist" />
+    <child link="r_pinky_proximal" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="2.0000" velocity="8.203" />
+  </joint>
+  <joint name="r_pinky_mcp_abd" type="revolute">
+    <origin xyz="0 -0.00120098018724169 -0.0145000000001571" rpy="0 0 3.62730676665863E-05" />
+    <parent link="r_pinky_proximal" />
+    <child link="r_pinky_proximal_abd" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.6980" upper="0.6980" effort="0.2000" velocity="8.11" />
+  </joint>
+  <joint name="r_pinky_pip" type="revolute">
+    <origin xyz="0.000100000035494024 0 -0.0335999999999994" rpy="0 0 -3.62730284749225E-05" />
+    <parent link="r_pinky_proximal_abd" />
+    <child link="r_pinky_middle" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="2.0940" effort="0.3000" velocity="12.86" />
+  </joint>
+  <joint name="r_pinky_dip" type="revolute">
+    <origin xyz="0 0 -0.0275000000000001" rpy="0 0 0" />
+    <parent link="r_pinky_middle" />
+    <child link="r_pinky_distal" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0470" upper="1.5700" effort="0.3000" velocity="13.5" />
+  </joint>
+  <joint name="r_pinky_tip_fixed" type="fixed">
+    <origin xyz="0 0 -0.02475" rpy="0 0 0" />
+    <parent link="r_pinky_distal" />
+    <child link="r_pinky_tip" />
+  </joint>
+  <joint name="r_pinky_tip_sensor_frame_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="r_pinky_distal" />
+    <child link="r_pinky_tip_sensor_frame" />
+  </joint>
+  <joint name="tron2_r_hand_mount" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="r_adapter" />
+    <child link="r_mount" />
+  </joint>
+  <link name="l_adapter">
+    <inertial>
+      <origin xyz="-0.00013640880882356628 -8.043621950374913e-05 0.005333755759301653" rpy="0 0 0" />
+      <mass value="0.03968527033285035" />
+      <inertia ixx="1.1294792114219703e-05" ixy="6.97276296529211e-08" ixz="8.064382204789412e-09" iyy="1.1953796471984352e-05" iyz="4.8332857933219834e-09" izz="2.21309729592849e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/adapter/tron2_wuji_adapter.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/adapter/tron2_wuji_adapter.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="tron2_l_adapter_mount" type="fixed">
+    <parent link="wrist_roll_L_Link" />
+    <child link="l_adapter" />
+    <origin xyz="-0.0317 0.0 -0.0812" rpy="0 0 0" />
+  </joint>
+  <link name="r_adapter">
+    <inertial>
+      <origin xyz="-0.00013640880882356628 -8.043621950374913e-05 0.005333755759301653" rpy="0 0 0" />
+      <mass value="0.03968527033285035" />
+      <inertia ixx="1.1294792114219703e-05" ixy="6.97276296529211e-08" ixz="8.064382204789412e-09" iyy="1.1953796471984352e-05" iyz="4.8332857933219834e-09" izz="2.21309729592849e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="assets/adapter/tron2_wuji_adapter.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="assets/adapter/tron2_wuji_adapter.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="tron2_r_adapter_mount" type="fixed">
+    <parent link="wrist_roll_R_Link" />
+    <child link="r_adapter" />
+    <origin xyz="-0.0317 0.0 -0.0812" rpy="0 0 0" />
+  </joint>
+</robot>
