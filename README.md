@@ -1,5 +1,7 @@
 # TRON2 + Wuji Hand 2 URDF
 
+**中文** | [English](README.en.md)
+
 TRON2A DACH 双臂与 Wuji Hand 2.2 Bare 双手的整机模型，含左右手腕转接件。模型以 `base_Link` 为根，包含 93 个连杆和 56 个转动关节。
 
 ## 使用
